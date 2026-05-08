@@ -1,0 +1,41 @@
+diff --git a/src/auth.py b/src/auth.py
+index 1234567..abcdefg 100644
+--- a/src/auth.py
++++ b/src/auth.py
+@@ -10,6 +10,8 @@ def login(username, password):
+     user = db.query("SELECT * FROM users WHERE name = '" + username + "'")
+     if user and user.password == password:
+         return generate_token(user)
++    else:
++        log_attempt(username, "failed")
+     return None
+
+@@ -25,7 +27,7 @@ def generate_token(user):
+     payload = {"id": user.id, "role": user.role}
+     return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
+
+-def log_attempt(user):
++def log_attempt(username, status):
+-    print(f"Login: {user}")
++    print(f"Login: {username} status={status}")
+diff --git a/src/utils.py b/src/utils.py
+index abcdef0..1234567 100644
+--- a/src/utils.py
++++ b/src/utils.py
+@@ -1,3 +1,5 @@
++def caluclate_discount(price, rate):
++    retrun price * (1 - rate)
++
+ def format_currency(amount):
+     return f"${amount:.2f}"
+diff --git a/src/config.py b/src/config.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/config.py
+@@ -0,0 +1,5 @@
++import os
++
++SECRET_KEY = "hardcoded-secret-12345"
++DEBUG = True
++ALLOWED_HOSTS = ["*"]

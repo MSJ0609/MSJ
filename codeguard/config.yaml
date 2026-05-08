@@ -1,0 +1,53 @@
+# CodeGuard Configuration
+# Environment variables (e.g., $ANTHROPIC_API_KEY) are interpolated at runtime.
+
+# Anthropic API settings
+api:
+  model: "claude-sonnet-4-6"          # Default model for code review
+  max_tokens: 4096                     # Max tokens per API response
+  temperature: 0.2                     # Low temperature for consistency
+  timeout: 120                         # Request timeout in seconds
+  max_retries: 3                       # Exponential backoff retries
+  retry_base_delay: 2.0                # Base delay in seconds
+
+# Prompt caching
+cache:
+  enabled: true                        # Enable prompt cache control
+  ttl_seconds: 300                     # Cache TTL (5 min, matches Anthropic)
+  cache_system_prompt: true            # Cache the system prompt block
+  cache_few_shot_examples: true        # Cache few-shot examples
+
+# Review settings
+review:
+  chunk_max_lines: 500                 # Max lines per chunk sent to API
+  chunk_overlap_lines: 20             # Overlap between chunks for context
+  max_concurrent_requests: 4          # Parallel API calls
+  min_severity: "low"                 # Minimum severity to report (info|low|medium|high|critical)
+  categories:                          # Issue categories to scan for
+    - bug
+    - security
+    - performance
+    - style
+    - typo
+
+# Auto-fix settings
+fix:
+  enabled: true
+  auto_fix_severities:                 # Only fix these severities
+    - info
+    - low
+  auto_fix_categories:                 # Only fix these categories
+    - style
+    - typo
+  require_confirmation: true           # Prompt before applying fixes
+
+# Output
+output:
+  format: "rich"                       # rich | json | markdown
+  save_report: true                    # Save report to file
+  report_dir: "./reports"              # Directory for saved reports
+
+# Logging
+logging:
+  level: "INFO"                        # DEBUG | INFO | WARNING | ERROR
+  file: ""                             # Log file path (empty = stderr only)
